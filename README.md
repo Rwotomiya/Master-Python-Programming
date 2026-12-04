@@ -1,155 +1,137 @@
 # Master-Python-Programming
-In this Repo we are going to walk through Programming in Python language to help you master the syntax and other aspects of the language
- 
 
-### **Beginner Level: Getting Started with Python**
-1. **Basics of Python**
-   - Install Python and set up an IDE (VSCode, PyCharm, Jupyter Notebook).
-   - Learn syntax: variables, data types (int, float, str, bool), input/output.
-   - Understand basic operators: arithmetic, comparison, and logical.
+Waceti! This repo is a complete, beginner-friendly Python course you work
+through module by module - reading, typing, running, and testing as you go.
+Examples use everyday East-African contexts (Nakasero market prices, mobile
+money fees, boda fares, school grades) so the code feels familiar, and every
+example runs as-is on Python 3.10+.
 
-   **Practice:**
-   - Write a program to calculate the area of a circle.
-   - Create a simple calculator.
+## Who is this for?
 
-2. **Control Flow**
-   - If-else statements.
-   - Loops (for and while).
-   - Break, continue, and pass.
+Anyone starting Python from zero - students, self-taught developers, career
+changers. No prior programming experience is assumed. If you can install a
+program and open a terminal, you can start.
 
-   **Practice:**
-   - Write a program to find even numbers between 1-100.
-   - Create a number guessing game.
+## Prerequisites
 
-3. **Functions**
-   - Define and call functions.
-   - Parameters, arguments, and return statements.
-   - Default arguments and keyword arguments.
+- A computer with **Python 3.10 or newer** (`python --version` to check)
+- A text editor - [VS Code](https://code.visualstudio.com/) is a good default
+- That's it. Everything else in this course uses only the standard library
+  plus `pytest` (installed below).
 
-   **Practice:**
-   - Write a function to check if a number is prime.
-   - Create a function to find the factorial of a number.
+## The learning path
 
----
+```
+01-basics ----------> variables, types, input/output
+02-control-flow ----> if/else, loops
+03-functions -------> def, arguments, return, scope
+04-data-structures -> lists, dicts, tuples, sets
+05-strings-files ---> text processing, reading/writing files
+06-error-handling --> try/except, raising, custom exceptions
+07-oop -------------> classes, methods, inheritance
+08-modules-packages> imports, your own packages
+09-standard-library> datetime, random, json, pathlib, collections
+10-testing-debugging> pytest, exceptions under test, pdb
+11-projects --------> 4 capstone projects combining everything
+```
 
-### **Intermediate Level: Building Blocks**
-1. **Data Structures**
-   - Lists, tuples, sets, dictionaries.
-   - List comprehensions.
-   - Understand when to use each structure.
+Each module (01-10) contains:
 
-   **Practice:**
-   - Write a program to count the frequency of characters in a string.
-   - Sort a list of dictionaries by a specific key.
+| File | What it is |
+|---|---|
+| `README.md` | objectives, concepts in plain language, glossary, common mistakes |
+| `lesson.py` | heavily commented examples - runs as-is |
+| `exercises.py` | TODO stubs, tiered easy / medium / challenge |
+| `solutions/` | worked solutions with WHY THIS WORKS and COMMON MISTAKE notes |
+| `tests/` | pytest tests that skip until you finish an exercise |
+| `mini_project.py` | a small build-it-yourself program (modules 01-07) |
 
-2. **File Handling**
-   - Reading and writing files.
-   - Handling exceptions with try-except.
+Module 11 holds four capstone projects, each with its own brief, starter
+file, solution, and tests.
 
-   **Practice:**
-   - Write a program to read and display a text file.
-   - Create a program to append user input to a file.
+## Setting up
 
-3. **Object-Oriented Programming (OOP)**
-   - Classes and objects.
-   - Methods, inheritance, polymorphism, encapsulation.
-   - Special methods like `__init__`, `__str__`.
+### 1. Install Python
 
-   **Practice:**
-   - Create a class to represent a bank account.
-   - Implement a basic inventory management system.
+Download from [python.org](https://www.python.org/downloads/) (tick "Add
+Python to PATH" on Windows) or use your package manager. Verify:
 
-4. **Modules and Libraries**
-   - Using built-in modules (os, math, random).
-   - Installing and using external libraries (pip).
+```bash
+python --version   # 3.10 or newer
+```
 
-   **Practice:**
-   - Create a random password generator using the `random` module.
-   - Use the `os` module to list all files in a directory.
+### 2. Create a virtual environment (one time)
 
----
+A virtual environment is a private sandbox for a project's packages, so
+this course's installs never clash with anything else on your machine.
 
-### **Advanced Level: Mastery**
-1. **Advanced Data Structures**
-   - Learn about stacks, queues, linked lists, and trees.
-   - Use Python’s `collections` module.
+```bash
+# from the repo folder
+python -m venv .venv
 
-2. **Advanced Libraries**
-   - NumPy and pandas for data manipulation.
-   - Matplotlib and Seaborn for data visualization.
+# activate it:
+source .venv/bin/activate        # macOS / Linux / Git Bash
+.venv\Scripts\activate           # Windows PowerShell: .venv\Scripts\Activate.ps1
 
-   **Practice:**
-   - Analyze a dataset using pandas.
-   - Create a graph showing population growth using Matplotlib.
+# install the one dependency
+pip install -r requirements.txt
+```
 
-3. **Web Development**
-   - Learn Flask or Django.
-   - Build REST APIs.
+### 3. Or start with zero setup (Codespaces / devcontainer)
 
-   **Practice:**
-   - Create a to-do list app.
-   - Build a blog with Django.
+Click **Code -> Codespaces -> Create codespace** on GitHub. A ready
+environment opens in your browser with Python and pytest already set up
+(see `.devcontainer/`).
 
-4. **Automation**
-   - Use `selenium` for web scraping.
-   - Automate repetitive tasks with Python scripts.
+## How to use this repo: read, try, check, repeat
 
-   **Practice:**
-   - Automate email sending.
-   - Scrape product prices from an e-commerce site.
+1. **Read** the module's `README.md`, then run the lesson:
+   `python modules/01-basics/lesson.py`
+2. **Try** the exercises: open `exercises.py`, fill one TODO at a time.
+   Stub functions return `None`, so tests skip until you implement them.
+3. **Check** your work:
+   ```bash
+   cd modules/01-basics
+   python -m pytest tests -q      # skipped = not done yet, passed = correct
+   ```
+   Then compare with `solutions/` - the notes there explain *why*, not just
+   *what*, and warn about the mistakes everyone makes.
+4. **Repeat** for the next tier (easy -> medium -> challenge), then the
+   mini-project. Tick your progress in [PROGRESS.md](PROGRESS.md).
 
-5. **Testing and Debugging**
-   - Unit testing with `unittest` or `pytest`.
-   - Debugging using IDE tools or `pdb`.
+Full test suite at any time, from the repo root:
 
----
+```bash
+python -m pytest -q
+```
 
-### **Pro Level: Specialization**
-1. **Data Science**
-   - Learn scikit-learn for machine learning.
-   - Explore TensorFlow or PyTorch for deep learning.
+## Progress checklist
 
-   **Practice:**
-   - Build a simple ML model to predict house prices.
-   - Create a neural network to classify images.
+See [PROGRESS.md](PROGRESS.md) for a tick-box list of all 11 modules, and
+[CONTRIBUTING.md](CONTRIBUTING.md) if you want to improve the course
+itself.
 
-2. **Systems Programming**
-   - Learn multithreading and multiprocessing.
-   - Explore networking with `socket`.
+## Where next after module 11?
 
-   **Practice:**
-   - Write a multithreaded web server.
+The foundation you build here leads directly to:
 
-3. **Cybersecurity**
-   - Work on encryption and decryption with Python libraries.
-   - Learn to build secure applications.
+- **Data science**: pandas, matplotlib, scikit-learn
+- **Web development**: Flask or Django, then REST APIs
+- **Automation**: scripting, scraping, scheduling
+- **Deeper Python**: type checkers (mypy), linting (ruff), packaging
 
-   **Practice:**
-   - Build a password manager.
+## Further resources (all free and reputable)
 
-4. **Blockchain**
-   - Learn about blockchain basics.
-   - Work with libraries like `web3.py`.
-
-   **Practice:**
-   - Build a simple cryptocurrency wallet.
-
----
-
-### **General Tips for Mastery**
-1. **Build Projects:**
-   - Create projects aligned with your interests (e.g., games, apps, automation tools).
-   - Examples: Inventory Management System, E-commerce Platform, Weather App.
-
-2. **Contribute to Open Source:**
-   - Find Python projects on GitHub and contribute.
-
-3. **Join Communities:**
-   - Engage in forums like Stack Overflow, Reddit, or Python Discord.
-
-4. **Challenge Yourself:**
-   - Solve coding problems on platforms like HackerRank, LeetCode, and Codewars.
-
----
-
-Waceti, and feel free to ask questions or seek guidance on any of these stages!
+- [Official Python tutorial](https://docs.python.org/3/tutorial/) - the
+  language's own tutorial, surprisingly readable
+- [Official Python docs](https://docs.python.org/3/library/) - the standard
+  library reference; your lifelong companion
+- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/)
+  - free book, practical automation focus
+- [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/)
+  - Harvard's free course, excellent problem sets
+- [Real Python](https://realpython.com/) - deep tutorials (many free)
+- [Python Tutor](https://pythontutor.com/) - visualises code execution
+  step by step; brilliant for loops and function calls
+- [Exercism Python track](https://exercism.org/tracks/python) - practice
+  problems with mentor feedback
