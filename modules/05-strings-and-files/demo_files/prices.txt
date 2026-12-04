@@ -1,0 +1,4 @@
+item,price
+Tomatoes,2500
+Posho,3800
+Onions,1500
